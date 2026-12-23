@@ -10,14 +10,6 @@ const ROADS = [
  {id:"sr5",icon:"US%205",name:"Republic State Route 5",nick:"Felix & Ellie Hwy",route:"Airport Way, the main passageway around FLX Airport",incidents:[]}
 ];
 const $ = s => document.querySelector(s);
-const root = document.documentElement;
-let saved; try { saved = localStorage.getItem("theme"); } catch {}
-root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-$("#theme").onclick = () => {
-  const t = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = t;
-  try { localStorage.setItem("theme", t); } catch {}
-};
 const count = ROADS.reduce((n,r) => n + r.incidents.length, 0);
 if ($("#status")) {
   const tick = () => $("#status").innerHTML = `<b>${count ? count + " active incident" + (count === 1 ? "" : "s") : "No active incidents"}</b><span>Last updated ${new Date().toLocaleString("en-US", {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", second:"2-digit"})}</span>`;
@@ -53,4 +45,12 @@ if ($("#roads")) {
 }
 
 // Mobile menu
-$("#menu").onclick = () => $("#menu").setAttribute("aria-expanded", $("#nav").classList.toggle("open"));
+const setMenu = open => {
+  $("#nav").classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", open);
+  document.body.classList.toggle("locked", open);
+};
+$("#menu").onclick = () => setMenu(!$("#nav").classList.contains("open"));
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+addEventListener("pageshow", () => setMenu(false));
+matchMedia("(min-width: 701px)").addEventListener("change", () => setMenu(false));
