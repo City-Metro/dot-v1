@@ -50,3 +50,6 @@ if ($("#roads")) {
   draw("all");
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
+
+// Mobile menu
+$("#menu").onclick = () => $("#menu").setAttribute("aria-expanded", $("#nav").classList.toggle("open"));
