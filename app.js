@@ -1,11 +1,9 @@
 // Edit road info here
-const UPDATED = "Dec 23, 2026 at 9:59 AM";
 const img = f => `https://commons.wikimedia.org/wiki/Special:FilePath/${f}.svg?width=120`;
 const ROADS = [
  {id:"i10",icon:"I-10",name:"Interstate 10",nick:"Felix & Bear Bear Hwy",route:"Lego City to Santa Mooica",incidents:[]},
  {id:"i5",icon:"I-5",name:"Interstate 5",nick:"Felix & Nai Nai Hwy",route:"South Lego City through Heartlake City to the Ellie Mountains",incidents:[]},
- {id:"sr1",icon:"US%201",name:"Republic State Route 1",nick:"Felix & Mama Hwy",route:"Santa Mooica to Lego Theme Park, through Rural Bedroom County, to West Asian Town",incidents:[
-  {type:"advisory",place:"Santa Mooica Airport, Santa Mooica",text:"Police activity: Traffic is stopped before the airport. Major disruption alongside SR-1. Use SR-2 to head west.",updated:"Oct 16, 2026, 8:45 AM"}]},
+ {id:"sr1",icon:"US%201",name:"Republic State Route 1",nick:"Felix & Mama Hwy",route:"Santa Mooica to Lego Theme Park, through Rural Bedroom County, to West Asian Town",incidents:[]},
  {id:"sr2",icon:"US%202",name:"Republic State Highway 2",nick:"Felix & Baba Hwy",route:"Santa Mooica, parallel to SR-1, north into Bedroom County to the RS border",incidents:[]},
  {id:"sr3",icon:"US%203",name:"Republic State Route 3",nick:"Felix & Ye Ye Hwy",route:"FLX Airport via Main Street, through Downtown Lego City, to Union Station",incidents:[]},
  {id:"sr4",icon:"US%204",name:"Republic State Route 4",nick:"Felix & Ayi Hwy",route:"Union Station to Asian Town, ending at a junction with SR-1",incidents:[]},
@@ -21,7 +19,10 @@ $("#theme").onclick = () => {
   try { localStorage.setItem("theme", t); } catch {}
 };
 const count = ROADS.reduce((n,r) => n + r.incidents.length, 0);
-if ($("#status")) $("#status").innerHTML = `<b>${count} active incident${count === 1 ? "" : "s"}</b><br>Last updated ${UPDATED}`;
+if ($("#status")) {
+  const tick = () => $("#status").innerHTML = `<b>${count ? count + " active incident" + (count === 1 ? "" : "s") : "No active incidents"}</b><span>Last updated ${new Date().toLocaleString("en-US", {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", second:"2-digit"})}</span>`;
+  tick(); setInterval(tick, 1000);
+}
 
 // Homepage search
 const q = $("#q");
