@@ -1,0 +1,36 @@
+:root{color-scheme:light;--bg:#fff;--soft:#f3f5f7;--text:#14202e;--mute:#566475;--line:#d8dee5;--navy:#10294a;--sign:#006747;--gold:#e8b923;--link:#0b5cad}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d141d;--soft:#141e2a;--text:#eef2f6;--mute:#a3b1c2;--line:#293748;--navy:#152f52;--link:#7db8f5}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Helvetica,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--link)}
+.wrap{max-width:960px;margin:auto;padding:0 18px}
+.official{background:var(--soft);font-size:13px;padding:6px 0;color:var(--mute)}
+header{border-bottom:4px solid var(--gold)}
+header .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;margin-right:auto}
+.logo{width:40px;height:40px;border:2px solid;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none}
+nav a[aria-current]{font-weight:700;border-bottom:3px solid var(--gold)}
+button{font:inherit;cursor:pointer;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+.sign{background:var(--sign);color:#fff;border:4px solid #fff;outline:6px solid var(--sign);border-radius:10px;margin:28px auto 18px;padding:24px}
+.sign h1{margin:0 0 14px;font-size:clamp(28px,6vw,44px);line-height:1.1}
+.sign input{width:100%;font:inherit;font-size:18px;padding:14px;border:0;border-radius:6px;background:#fff;color:#14202e}
+h1,h2{letter-spacing:-.01em}
+.status{background:var(--navy);color:#fff;padding:12px 16px;border-radius:6px;margin:16px 0}
+.status b{color:#ffe08a}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.filters button{white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0;overflow:hidden;scroll-margin-top:12px}
+summary{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;padding:12px 16px;cursor:pointer}
+summary img,.results img{width:52px;height:52px;object-fit:contain;flex:none}
+summary span{display:block;font-size:14px;opacity:.85}
+summary strong{font-size:19px}
+.item{padding:14px 18px}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;color:#fff;background:#2760a0}
+.tag.closure{background:#b3382f}.tag.construction{background:#b85c00}.tag.accident{background:#8a6a00}
+.none,small{color:var(--mute)}
+.results a{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0;color:var(--mute);font-size:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
