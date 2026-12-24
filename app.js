@@ -1,4 +1,4 @@
-// Edit road info here
+// Road details. Edit advisories in advisories.js
 const img = f => `https://commons.wikimedia.org/wiki/Special:FilePath/${f}.svg?width=120`;
 const ROADS = [
  {id:"i10",icon:"I-10",name:"Interstate 10",nick:"Felix & Bear Bear Hwy",route:"Lego City to Santa Mooica",incidents:[]},
@@ -9,11 +9,13 @@ const ROADS = [
  {id:"sr4",icon:"US%204",name:"Republic State Route 4",nick:"Felix & Ayi Hwy",route:"Union Station to Asian Town, ending at a junction with SR-1",incidents:[]},
  {id:"sr5",icon:"US%205",name:"Republic State Route 5",nick:"Felix & Ellie Hwy",route:"Airport Way, the main passageway around FLX Airport",incidents:[]}
 ];
+ROADS.forEach(r => r.incidents = ADVISORIES.filter(a => a.road === r.id));
 const $ = s => document.querySelector(s);
 const count = ROADS.reduce((n,r) => n + r.incidents.length, 0);
 if ($("#status")) {
   const tick = () => $("#status").innerHTML = `<b>${count ? count + " active incident" + (count === 1 ? "" : "s") : "No active incidents"}</b><span>Last updated ${new Date().toLocaleString("en-US", {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", second:"2-digit"})}</span>`;
-  tick(); setInterval(tick, 1000);
+  tick();
+  setInterval(() => Math.floor(Date.now() / (CHANGE_HOURS * 3600000)) === SLOT ? tick() : location.reload(), 1000);
 }
 
 // Homepage search
@@ -25,7 +27,7 @@ if (q) {
       const text = [r.id, r.name, r.nick, r.route, ...r.incidents.map(i => i.type + " " + i.place + " " + i.text)].join(" ").toLowerCase();
       return words.every(w => text.includes(w));
     });
-    $("#results").innerHTML = hits.map(r => `<a href="advisories.html#${r.id}"><img src="${img(r.icon)}" alt=""><div><b>${r.name}</b><br><small>${r.incidents.length ? r.incidents.length + " active advisory" : "No active incidents"}. ${r.route}</small></div></a>`).join("") || "<p class=none>No roads match. Try a road number or a place, like Union Station.</p>";
+    $("#results").innerHTML = hits.map(r => `<a href="advisories.html#${r.id}"><img src="${img(r.icon)}" alt=""><div><b>${r.name}</b><br><small>${r.incidents.length ? r.incidents.length + " active " + (r.incidents.length === 1 ? "advisory" : "advisories") : "No active incidents"}. ${r.route}</small></div></a>`).join("") || "<p class=none>No roads match. Try a road number or a place, like Union Station.</p>";
   };
   q.oninput = draw; draw();
 }
