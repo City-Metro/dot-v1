@@ -5,6 +5,7 @@ const MANUAL = [
 ];
 
 // ===== RANDOM ADVISORIES =====
+const MIN_RANDOM = 1;      // at least this many, so the page is never empty
 const MAX_RANDOM = 3;      // total across all roads, 0 turns them off
 const CHANGE_HOURS = 6;    // how often the random set changes
 
@@ -34,7 +35,7 @@ const rand = () => {
 };
 const since = new Date(SLOT * CHANGE_HOURS * 3600000).toLocaleString("en-US", {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"});
 const pool = [...POOL], random = [];
-const wanted = Math.min(MAX_RANDOM, Math.floor(rand() * (MAX_RANDOM + 1)));
+const wanted = Math.min(MAX_RANDOM, MIN_RANDOM + Math.floor(rand() * (MAX_RANDOM - MIN_RANDOM + 1)));
 while (random.length < wanted && pool.length) {
   const [road, type, place, text] = pool.splice(Math.floor(rand() * pool.length), 1)[0];
   if (MANUAL.concat(random).some(a => a.road === road)) continue; // one per road
